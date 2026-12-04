@@ -147,8 +147,6 @@ tables:
           - total cost of sales
           - total expense
         expr: SUM(COST)
-      - name: min_cost
-        expr: MIN(COST)
   - name: ORDER_ITEMS
     base_table:
       database: ANALYTICS_PROD
