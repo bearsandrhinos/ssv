@@ -679,6 +679,8 @@ tables:
         expr: ZIP
         data_type: VARCHAR(255)
         access_modifier: public_access
+      - name: FULL_NAME
+        expr: CONCAT(FIRST_NAME, ' ', LAST_NAME)
     facts:
       - name: AGE
         synonyms:
@@ -767,3 +769,12 @@ verified_queries:
     verified_at: 1790664402
     verified_by: PETER@OMNI.CO
     use_as_onboarding_question: false
+facts:
+  - name: SALE_PRICE_LEVEL_OF_DETAIL
+    description: The actual price the customer paid for this item, which may differ from retail price due to discounts, promotions, or dynamic pricing.
+    expr: SUM(ORDER_ITEMS."SALE_PRICE" * 0.5)
+    data_type: FLOAT
+    lod_dimension_type: fixed
+    lod_dimensions:
+      - table: ORDER_ITEMS
+        dimension: STATUS
